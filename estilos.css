@@ -870,3 +870,105 @@ nav a.active { color: var(--green); font-weight: 700; }
     .landscape { width: calc(100% + 32px); margin: 16px -16px 0; height: 130px; }
     .cover-headlines { font-size: .66rem; }
 }
+
+/* =========================================================
+   COVER WITH ILLUSTRATION (replaces the sky and hills)
+   ========================================================= */
+.cover {
+    background: #14707a;
+    color: #fff;
+    isolation: isolate;
+}
+
+.cover-photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 45% center;
+    z-index: -2;
+}
+
+/* Dark teal shade on the left so the text is easy to read */
+.cover::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+        linear-gradient(90deg, rgba(10, 52, 58, .92) 0%, rgba(10, 52, 58, .7) 38%, rgba(10, 52, 58, 0) 70%),
+        linear-gradient(0deg, rgba(10, 52, 58, .85) 0%, rgba(10, 52, 58, 0) 22%);
+}
+
+.cover-top { color: #fff; text-shadow: 0 1px 6px rgba(0, 0, 0, .55); }
+.cover .eyebrow { color: #bfe6ea; }
+.cover-copy h1 { color: #fff; text-shadow: 0 4px 24px rgba(0, 0, 0, .25); }
+.cover-copy h1 em { color: #c5dc82; }
+.cover-subtitle { color: #f2fafa; text-shadow: 0 1px 8px rgba(0, 0, 0, .35); }
+.cover-headlines { color: #fff; }
+
+/* Phones: picture on top, text below on solid teal (nothing overlaps).
+   Self-contained: works even without the earlier mobile cover fixes. */
+@media (max-width: 700px) {
+    .cover {
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        padding: 26px 22px 24px;
+    }
+    .cover::before { display: none; }
+    .cover .landscape { display: none; }
+
+    .cover-top {
+        order: 0;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 6px 16px;
+        font-size: .62rem;
+    }
+
+    .cover-photo {
+        order: 1;
+        position: static;
+        display: block;
+        width: calc(100% + 44px);
+        max-width: none;
+        height: auto;
+        aspect-ratio: 16 / 9;
+        margin: 16px -22px 0;
+        object-fit: cover;
+        object-position: center;
+        z-index: auto;
+    }
+
+    .cover-copy { order: 2; position: static; margin-top: 24px; }
+    .cover-copy h1 {
+        margin: 12px 0 14px;
+        font-size: clamp(3.6rem, 17vw, 6rem);
+        line-height: .85;
+        overflow-wrap: anywhere;
+    }
+    .cover-subtitle { max-width: 100%; margin-bottom: 0; font-size: 1rem; }
+
+    .cover-headlines {
+        order: 3;
+        position: static;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 4px;
+        margin-top: 20px;
+        padding-top: 14px;
+        border-top: 1px solid rgba(255, 255, 255, .3);
+        font-size: .72rem;
+    }
+}
+
+@media (max-width: 380px) {
+    .cover { padding: 22px 16px 20px; }
+    .cover-photo { width: calc(100% + 32px); margin: 14px -16px 0; }
+    .cover-copy h1 { font-size: clamp(3.2rem, 18vw, 4.5rem); }
+    .cover-headlines { font-size: .66rem; }
+}
