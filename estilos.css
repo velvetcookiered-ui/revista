@@ -795,3 +795,78 @@ img, video, iframe { max-width: 100%; }
         transition-duration: .01ms !important;
     }
 }
+
+/* =========================================================
+   FIXED MENU: stays visible while scrolling
+   (position: sticky stopped working because html/body use
+   overflow-x: hidden, so the header is now fixed)
+   ========================================================= */
+.site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 40;
+}
+.progress { z-index: 50; }
+.site-header:not([hidden]) ~ .magazine { margin-top: 105px; }
+nav a.active { color: var(--green); font-weight: 700; }
+
+/* ACKNOWLEDGMENTS */
+.acknowledgments {
+    margin-top: 35px;
+    padding: 24px 26px;
+    border-left: 4px solid var(--lime);
+    background: #f8fbf2;
+    color: var(--muted);
+}
+.acknowledgments h3 { color: var(--ink); margin-bottom: 10px; }
+.acknowledgments p:last-child { margin-bottom: 0; }
+
+/* SPECIALTY GOAL */
+.specialty .goal {
+    margin: 20px 0 0;
+    padding-top: 16px;
+    border-top: 1px solid #dce8d9;
+    font: italic 500 1.05rem/1.7 var(--serif);
+    color: var(--ink);
+}
+.two-lists h4 { line-height: 1.35; }
+
+@media (max-width: 700px) {
+    html { scroll-padding-top: 70px; }
+    .site-header:not([hidden]) ~ .magazine { margin-top: 74px; }
+    .acknowledgments { padding: 18px; }
+
+    /* COVER: stack the text, landscape and headlines so they never overlap */
+    .cover {
+        min-height: 0;
+        padding-bottom: 24px;
+        justify-content: flex-start;
+    }
+    .cover-copy { margin-top: 36px; }
+    .cover-copy h1 { margin: 14px 0; }
+    .landscape {
+        position: relative;
+        bottom: auto;
+        left: auto;
+        width: calc(100% + 44px);
+        height: 150px;
+        margin: 18px -22px 0;
+    }
+    .landscape .cloud { top: 4px; font-size: 3.5rem; }
+    .hill-shape { bottom: -55%; }
+    .hill-shape.two { bottom: -70%; }
+    .cover-headlines {
+        position: static;
+        margin-top: 18px;
+        padding-top: 14px;
+        border-top: 1px solid #c5d9c0;
+        font-size: .72rem;
+    }
+}
+
+@media (max-width: 380px) {
+    .landscape { width: calc(100% + 32px); margin: 16px -16px 0; height: 130px; }
+    .cover-headlines { font-size: .66rem; }
+}
